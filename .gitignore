@@ -1,10 +1,20 @@
-.venv
-venv
-.venv/*
-.idea
-.idea/*
-__pycache__
-build
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# The exe: made on your computer, not kept in Git
+build/
+# dist/
 *.spec
-*.zip
-*.json
+
+# Editors and systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Things that this app makes
+*.part
+sfmetaexporter_settings.json

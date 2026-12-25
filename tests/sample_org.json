@@ -1,0 +1,300 @@
+{
+ "schema": {
+  "data": {
+   "User": "Id Name Username Email IsActive LastLoginDate",
+   "Group": "Id Name",
+   "RecordType": "Id Name DeveloperName NamespacePrefix SobjectType IsActive Description",
+   "Report": "Id Name FolderName Format Description LastRunDate DeveloperName OwnerId CreatedDate LastModifiedDate",
+   "ContentDocument": "Id Title FileExtension FileType ContentSize CreatedDate LastModifiedDate OwnerId Description IsArchived CreatedById LastModifiedById ParentId IsDeleted ArchivedDate ArchivedById PublishStatus LatestPublishedVersionId",
+   "Folder": "Id Name Type DeveloperName AccessType",
+   "ContentVersion": "Id ContentDocumentId VersionNumber IsLatest FileExtension ContentSize FirstPublishLocationId Origin CreatedDate LastModifiedDate",
+   "ContentDocumentLink": "Id ContentDocumentId LinkedEntityId LinkedEntity.Type",
+   "Attachment": "Id Name ParentId Parent.Type Parent.Name ContentType BodyLength IsPrivate Description OwnerId Owner.Name CreatedById CreatedDate LastModifiedById LastModifiedDate",
+   "EmailTemplate": "Id Name Subject HtmlValue Body",
+   "FlowDefinitionView": "Id ApiName Label ActiveVersionId LatestVersionId ProcessType TriggerType RecordTriggerType TriggerOrder NamespacePrefix IsActive TriggerObjectOrEvent.QualifiedApiName",
+   "DuplicateRule": "Id DeveloperName MasterLabel IsActive SobjectType",
+   "AssignmentRule": "Id Name Active SobjectType",
+   "ProcessDefinition": "Id Name DeveloperName State TableEnumOrId Type",
+   "SetupAuditTrail": "Id Action CreatedDate CreatedById CreatedBy.Name CreatedBy.Username Section Display DelegateUser ResponsibleNamespacePrefix",
+   "PermissionSetAssignment": "Id AssigneeId Assignee.IsActive PermissionSetId PermissionSetGroupId IsActive",
+   "ObjectPermissions": "Id ParentId Parent.Id Parent.Label Parent.Name Parent.IsOwnedByProfile Parent.Profile.Name Parent.Type SobjectType PermissionsRead PermissionsCreate PermissionsEdit PermissionsDelete PermissionsViewAllRecords PermissionsModifyAllRecords PermissionsViewAllFields",
+   "FieldPermissions": "Id ParentId Parent.Id Parent.Label Parent.Name Parent.IsOwnedByProfile Parent.Profile.Name Parent.Type SobjectType Field PermissionsRead PermissionsEdit",
+   "Organization": "Id Name IsSandbox OrganizationType"
+  },
+  "tooling": {
+   "EntityDefinition": "DurableId QualifiedApiName Label",
+   "FieldDefinition": "QualifiedApiName Description IsFieldHistoryTracked IsIndexed SecurityClassification ComplianceGroup BusinessStatus BusinessOwnerId EntityDefinition.QualifiedApiName",
+   "CustomField": "Id DeveloperName NamespacePrefix TableEnumOrId",
+   "GlobalValueSet": "Id MasterLabel DeveloperName",
+   "ValidationRule": "Id Active ValidationName NamespacePrefix ErrorMessage EntityDefinitionId EntityDefinition.QualifiedApiName",
+   "WorkflowRule": "Id Name NamespacePrefix TableEnumOrId ManageableState",
+   "FlowDefinition": "Id DeveloperName NamespacePrefix MasterLabel ActiveVersionId LatestVersionId",
+   "Flow": "Id MasterLabel VersionNumber ProcessType Status ApiVersion DefinitionId",
+   "ApexTrigger": "Id Name NamespacePrefix TableEnumOrId Status Body ApiVersion IsValid EntityDefinitionId UsageBeforeInsert UsageAfterInsert UsageBeforeUpdate UsageAfterUpdate UsageBeforeDelete UsageAfterDelete UsageAfterUndelete",
+   "ApexClass": "Id Name NamespacePrefix ApiVersion Status IsValid Body",
+   "ApexPage": "Id Name NamespacePrefix ApiVersion Markup",
+   "ApexComponent": "Id Name NamespacePrefix ApiVersion Markup",
+   "LightningComponentBundle": "Id DeveloperName NamespacePrefix ApiVersion",
+   "AuraDefinitionBundle": "Id DeveloperName NamespacePrefix ApiVersion",
+   "ApexOrgWideCoverage": "Id PercentCovered",
+   "ApexCodeCoverageAggregate": "Id ApexClassOrTriggerId ApexClassOrTrigger.Name NumLinesCovered NumLinesUncovered",
+   "Layout": "Id Name TableEnumOrId",
+   "RecordType": "Id Name SobjectType",
+   "WebLink": "Id Name Url EntityDefinition.QualifiedApiName",
+   "FlexiPage": "Id MasterLabel DeveloperName NamespacePrefix Type Description LastModifiedDate EntityDefinitionId",
+   "MetadataComponentDependency": "MetadataComponentName MetadataComponentType RefMetadataComponentId"
+  }
+ },
+ "objects": {
+  "User": {
+   "name": "User",
+   "label": "User",
+   "prefix": "005",
+   "custom": false,
+   "createable": false,
+   "fields": [
+    {"label": "Id", "type": "id", "length": 80, "createable": false, "updateable": true, "nillable": true, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": [], "permissionable": true, "name": "Id"},
+    {"label": "Name", "type": "string", "length": 80, "createable": true, "updateable": true, "nillable": true, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": [], "permissionable": true, "name": "Name"},
+    {"label": "Username", "type": "string", "length": 80, "createable": true, "updateable": true, "nillable": true, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": [], "permissionable": true, "name": "Username"}
+   ]
+  },
+  "Account": {
+   "name": "Account",
+   "label": "Account",
+   "prefix": "001",
+   "custom": false,
+   "createable": true,
+   "fields": [
+    {"label": "Id", "type": "id", "length": 80, "createable": false, "updateable": false, "nillable": true, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": [], "permissionable": true, "name": "Id"},
+    {"label": "Account Name", "type": "string", "length": 255, "createable": true, "updateable": true, "nillable": false, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": [], "permissionable": true, "name": "Name", "nameField": true},
+    {"label": "Industry", "type": "picklist", "length": 80, "createable": true, "updateable": true, "nillable": true, "defaultedOnCreate": false, "picklistValues": [{"label": "Banking", "value": "Banking", "active": true}, {"label": "Media", "value": "Media", "active": true}], "referenceTo": [], "permissionable": true, "name": "Industry"},
+    {"label": "Rating", "type": "picklist", "length": 80, "createable": true, "updateable": true, "nillable": true, "defaultedOnCreate": false, "picklistValues": [{"label": "Hot", "value": "Hot", "active": true}], "referenceTo": [], "permissionable": true, "name": "Rating__c", "custom": true},
+    {"label": "Region", "type": "picklist", "length": 80, "createable": true, "updateable": true, "nillable": true, "defaultedOnCreate": false, "picklistValues": [{"label": "Dhaka", "value": "Dhaka", "active": true}], "referenceTo": [], "permissionable": true, "name": "Region__c", "custom": true},
+    {"label": "AnnualRevenue", "type": "currency", "length": 80, "createable": true, "updateable": true, "nillable": true, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": [], "permissionable": true, "name": "AnnualRevenue", "precision": 18, "scale": 0},
+    {"label": "IsActive__c", "type": "boolean", "length": 80, "createable": true, "updateable": true, "nillable": false, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": [], "permissionable": true, "name": "IsActive__c"},
+    {"label": "ParentId", "type": "reference", "length": 80, "createable": true, "updateable": true, "nillable": true, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": ["Account"], "permissionable": true, "name": "ParentId", "relationshipName": "Parent"},
+    {"label": "OwnerId", "type": "reference", "length": 80, "createable": true, "updateable": true, "nillable": false, "defaultedOnCreate": true, "picklistValues": [], "referenceTo": ["User"], "permissionable": true, "name": "OwnerId", "relationshipName": "Owner"},
+    {"label": "RecordTypeId", "type": "reference", "length": 80, "createable": true, "updateable": true, "nillable": true, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": ["RecordType"], "permissionable": true, "name": "RecordTypeId", "relationshipName": "RecordType"},
+    {"label": "Main_Contact__c", "type": "reference", "length": 80, "createable": true, "updateable": true, "nillable": true, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": ["Contact"], "permissionable": true, "name": "Main_Contact__c", "relationshipName": "Main_Contact__c"},
+    {"label": "BillingAddress", "type": "address", "length": 80, "createable": false, "updateable": true, "nillable": true, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": [], "permissionable": true, "name": "BillingAddress"},
+    {"label": "Notes__c", "type": "textarea", "length": 32000, "createable": true, "updateable": true, "nillable": true, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": [], "permissionable": true, "name": "Notes__c"}
+   ]
+  },
+  "Contact": {
+   "name": "Contact",
+   "label": "Contact",
+   "prefix": "003",
+   "custom": false,
+   "createable": true,
+   "fields": [
+    {"label": "Id", "type": "id", "length": 80, "createable": false, "updateable": true, "nillable": true, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": [], "permissionable": true, "name": "Id"},
+    {"label": "LastName", "type": "string", "length": 80, "createable": true, "updateable": true, "nillable": false, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": [], "permissionable": true, "name": "LastName"},
+    {"label": "AccountId", "type": "reference", "length": 80, "createable": true, "updateable": true, "nillable": true, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": ["Account"], "permissionable": true, "name": "AccountId", "relationshipName": "Account"},
+    {"label": "ReportsToId", "type": "reference", "length": 80, "createable": true, "updateable": true, "nillable": true, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": ["Contact"], "permissionable": true, "name": "ReportsToId", "relationshipName": "ReportsTo"},
+    {"label": "OwnerId", "type": "reference", "length": 80, "createable": true, "updateable": true, "nillable": false, "defaultedOnCreate": true, "picklistValues": [], "referenceTo": ["User"], "permissionable": true, "name": "OwnerId", "relationshipName": "Owner"}
+   ]
+  },
+  "Invoice__c": {
+   "name": "Invoice__c",
+   "label": "Invoice",
+   "prefix": "a01",
+   "custom": true,
+   "createable": true,
+   "fields": [
+    {"label": "Id", "type": "id", "length": 80, "createable": false, "updateable": true, "nillable": true, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": [], "permissionable": true, "name": "Id"},
+    {"label": "Name", "type": "string", "length": 80, "createable": true, "updateable": true, "nillable": true, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": [], "permissionable": true, "name": "Name"},
+    {"label": "Amount", "type": "currency", "length": 80, "createable": true, "updateable": true, "nillable": true, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": [], "permissionable": true, "name": "Amount__c", "precision": 16, "scale": 2, "custom": true},
+    {"label": "Account__c", "type": "reference", "length": 80, "createable": true, "updateable": true, "nillable": false, "defaultedOnCreate": false, "picklistValues": [], "referenceTo": ["Account"], "permissionable": true, "name": "Account__c", "relationshipName": "Account__c", "custom": true, "relationshipOrder": 0}
+   ]
+  }
+ },
+ "rows": {
+  "data": {
+   "Organization": [
+    {"Name": "Acme Ltd", "IsSandbox": false, "OrganizationType": "Enterprise Edition"}
+   ],
+   "User": [
+    {"Id": "005000000000001AAA", "Name": "নাহিদ হাসান", "Username": "nahid@acme.test", "IsActive": true},
+    {"Id": "005000000000002AAA", "Name": "Old User", "Username": "old@acme.test", "IsActive": false}
+   ],
+   "Account": [
+    {"Id": "001000000000001AAA", "Name": "Account 1", "Industry": "Banking", "AnnualRevenue": 0, "IsActive__c": true, "ParentId": "001000000000003AAA", "OwnerId": "005000000000001AAA", "RecordTypeId": "012000000000001AAA", "Main_Contact__c": "003000000000001AAA", "Notes__c": "line 1\nline 2"},
+    {"Id": "001000000000002AAA", "Name": "রহিম ট্রেডার্স, \"ঢাকা\"", "Industry": "Banking", "AnnualRevenue": 1000, "IsActive__c": false, "ParentId": null, "OwnerId": "005000000000001AAA", "RecordTypeId": "012000000000001AAA", "Main_Contact__c": null, "Notes__c": null},
+    {"Id": "001000000000003AAA", "Name": "Account 3", "Industry": "Banking", "AnnualRevenue": 2000, "IsActive__c": true, "ParentId": null, "OwnerId": "005000000000001AAA", "RecordTypeId": "012000000000001AAA", "Main_Contact__c": null, "Notes__c": null},
+    {"Id": "001000000000004AAA", "Name": "Account 4", "Industry": "Banking", "AnnualRevenue": 3000, "IsActive__c": false, "ParentId": null, "OwnerId": "005000000000001AAA", "RecordTypeId": "012000000000001AAA", "Main_Contact__c": null, "Notes__c": null},
+    {"Id": "001000000000005AAA", "Name": "Account 5", "Industry": "Banking", "AnnualRevenue": 4000, "IsActive__c": true, "ParentId": null, "OwnerId": "005000000000002AAA", "RecordTypeId": "012000000000001AAA", "Main_Contact__c": null, "Notes__c": null}
+   ],
+   "Contact": [
+    {"Id": "003000000000001AAA", "LastName": "Contact 1", "AccountId": "001000000000001AAA", "ReportsToId": "003000000000003AAA", "OwnerId": "005000000000001AAA"},
+    {"Id": "003000000000002AAA", "LastName": "Contact 2", "AccountId": "001000000000002AAA", "ReportsToId": null, "OwnerId": "005000000000001AAA"},
+    {"Id": "003000000000003AAA", "LastName": "Contact 3", "AccountId": "001000000000003AAA", "ReportsToId": null, "OwnerId": "005000000000001AAA"}
+   ],
+   "Invoice__c": [
+    {"Id": "a01000000000001AAA", "Name": "INV-1", "Amount__c": 12.5, "Account__c": "001000000000001AAA"}
+   ],
+   "RecordType": [
+    {"Id": "012000000000001AAA", "Name": "Customer", "DeveloperName": "Customer", "SobjectType": "Account", "IsActive": true, "Description": "Buys from us"}
+   ],
+   "ObjectPermissions": [
+    {"Parent": {"Id": "0PS000000000001AAA", "Label": "Set 1", "Name": "Set_1", "IsOwnedByProfile": true, "Type": "Profile", "Profile": {"Name": "System Administrator"}}, "ParentId": "0PS000000000001AAA", "SobjectType": "Account", "PermissionsRead": true, "PermissionsCreate": true, "PermissionsEdit": true, "PermissionsDelete": true, "PermissionsViewAllRecords": true, "PermissionsModifyAllRecords": true},
+    {"Parent": {"Id": "0PS000000000002AAA", "Label": "Sales", "Name": "Set_2", "IsOwnedByProfile": false, "Type": "Regular", "Profile": null}, "ParentId": "0PS000000000002AAA", "SobjectType": "Account", "PermissionsRead": true, "PermissionsCreate": false, "PermissionsEdit": false, "PermissionsDelete": false, "PermissionsViewAllRecords": false, "PermissionsModifyAllRecords": false},
+    {"Parent": {"Id": "0PS000000000003AAA", "Label": "Sales Group", "Name": "Set_3", "IsOwnedByProfile": false, "Type": "Group", "Profile": null}, "ParentId": "0PS000000000003AAA", "SobjectType": "Contact", "PermissionsRead": true, "PermissionsCreate": false, "PermissionsEdit": false, "PermissionsDelete": false, "PermissionsViewAllRecords": false, "PermissionsModifyAllRecords": false}
+   ],
+   "FieldPermissions": [
+    {"Parent": {"Id": "0PS000000000001AAA", "Label": "Set 1", "Name": "Set_1", "IsOwnedByProfile": true, "Type": "Profile", "Profile": {"Name": "System Administrator"}}, "SobjectType": "Account", "Field": "Account.Rating__c", "PermissionsRead": true, "PermissionsEdit": true},
+    {"Parent": {"Id": "0PS000000000002AAA", "Label": "Sales", "Name": "Set_2", "IsOwnedByProfile": false, "Type": "Regular", "Profile": null}, "SobjectType": "Account", "Field": "Account.Rating__c", "PermissionsRead": true, "PermissionsEdit": false}
+   ],
+   "PermissionSetAssignment": [
+    {"PermissionSetId": "0PS000000000001AAA", "Assignee": {"IsActive": true}},
+    {"PermissionSetId": "0PS000000000001AAA", "Assignee": {"IsActive": true}},
+    {"PermissionSetId": "0PS000000000002AAA", "Assignee": {"IsActive": false}}
+   ],
+   "FlowDefinitionView": [
+    {"ApiName": "Account_After", "Label": "Account After", "ActiveVersionId": "301000000000001AAA", "LatestVersionId": "301000000000002AAA", "ProcessType": "AutoLaunchedFlow", "TriggerType": "RecordAfterSave", "RecordTriggerType": "CreateAndUpdate", "TriggerOrder": 10, "TriggerObjectOrEvent": {"QualifiedApiName": "Account"}},
+    {"ApiName": "Old_Process", "Label": "Old Process", "ActiveVersionId": "301000000000003AAA", "LatestVersionId": "301000000000003AAA", "ProcessType": "Workflow"},
+    {"ApiName": "Screen", "Label": "Screen", "ActiveVersionId": null, "LatestVersionId": "301000000000003AAA", "ProcessType": "Flow"}
+   ],
+   "DuplicateRule": [
+    {"MasterLabel": "Same name", "IsActive": true, "SobjectType": "Account"}
+   ],
+   "AssignmentRule": [
+    {"Name": "Standard", "Active": true, "SobjectType": "Lead"}
+   ],
+   "ProcessDefinition": [
+    {"Name": "Approve invoice", "State": "Active", "TableEnumOrId": "01I000000000004", "Type": "Approval"}
+   ],
+   "EmailTemplate": [
+    {"Name": "Hello", "Subject": "Hi", "Body": "Rating: {!Account.Rating__c}"}
+   ],
+   "SetupAuditTrail": [
+    {"Id": "0Ym000000000001AAA", "CreatedDate": "2026-12-24T12:18:34.067Z", "CreatedBy": {"Name": "Nahid", "Username": "nahid@acme.test"}, "Section": "Manage Users", "Display": "Changed profile 1"},
+    {"Id": "0Ym000000000040AAA", "CreatedDate": "2026-11-15T12:18:34.067Z", "CreatedBy": {"Name": "Nahid", "Username": "nahid@acme.test"}, "Section": "Manage Users", "Display": "Changed profile 40"}
+   ],
+   "Folder": [
+    {"Id": "00l000000000001AAA", "Name": "Sales", "Type": "Report", "DeveloperName": "Sales", "AccessType": "Public"}
+   ],
+   "Report": [
+    {"Id": "00O000000000001AAA", "Name": "Pipeline", "FolderName": "Sales", "Format": "Summary", "DeveloperName": "Pipeline", "OwnerId": "00l000000000001AAA"},
+    {"Id": "00O000000000002AAA", "Name": "Pipeline", "FolderName": "Sales", "Format": "Tabular", "DeveloperName": "Pipeline2", "OwnerId": "00l000000000001AAA"},
+    {"Id": "00O000000000003AAA", "Name": "Both", "FolderName": null, "Format": "MultiBlock", "DeveloperName": "Both", "OwnerId": null}
+   ],
+   "ContentDocument": [
+    {"Id": "069000000000001AAA", "Title": "বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম বাংলা নাম ", "FileExtension": "pdf", "FileType": "PDF", "ContentSize": 5, "CreatedDate": "2026-01-01T00:00:00Z", "LastModifiedDate": "2026-01-01T00:00:00Z", "OwnerId": "005000000000001AAA", "IsArchived": false},
+    {"Id": "069000000000002AAA", "Title": "Offer", "FileExtension": "pdf", "FileType": "PDF", "ContentSize": 5, "CreatedDate": "2026-01-01T00:00:00Z", "LastModifiedDate": "2026-01-01T00:00:00Z", "OwnerId": "005000000000001AAA", "IsArchived": false}
+   ],
+   "ContentVersion": [
+    {"Id": "068000000000001AAA", "ContentDocumentId": "069000000000001AAA", "VersionNumber": "2", "IsLatest": true, "FileExtension": "pdf", "ContentSize": 5},
+    {"Id": "068000000000002AAA", "ContentDocumentId": "069000000000001AAA", "VersionNumber": "1", "IsLatest": false, "FileExtension": "pdf", "ContentSize": 5},
+    {"Id": "068000000000003AAA", "ContentDocumentId": "069000000000002AAA", "VersionNumber": "1", "IsLatest": true, "FileExtension": "pdf", "ContentSize": 5}
+   ],
+   "ContentDocumentLink": [
+    {"ContentDocumentId": "069000000000001AAA", "LinkedEntityId": "001000000000001AAA", "LinkedEntity": {"Type": "Account"}}
+   ],
+   "Attachment": [
+    {"Id": "00P000000000001AAA", "Name": "Invoice.pdf", "ParentId": "001000000000001AAA", "Parent": {"Type": "Account", "Name": "Account 1"}, "ContentType": "application/pdf", "BodyLength": 5, "CreatedDate": "2026-01-01T00:00:00Z"},
+    {"Id": "00P000000000002AAA", "Name": "Invoice.pdf", "ParentId": "001000000000001AAA", "Parent": {"Type": "Account", "Name": "Account 1"}, "ContentType": "application/pdf", "BodyLength": 5, "CreatedDate": "2026-01-01T00:00:00Z"}
+   ]
+  },
+  "tooling": {
+   "EntityDefinition": [
+    {"DurableId": "01I000000000004", "QualifiedApiName": "Invoice__c"}
+   ],
+   "FieldDefinition": [
+    {"QualifiedApiName": "Name", "EntityDefinition": {"QualifiedApiName": "Account"}, "Description": null, "IsFieldHistoryTracked": true, "IsIndexed": true},
+    {"QualifiedApiName": "Rating__c", "EntityDefinition": {"QualifiedApiName": "Account"}, "Description": "How important", "IsFieldHistoryTracked": false, "SecurityClassification": "Internal", "ComplianceGroup": "GDPR;HIPAA", "BusinessStatus": "Active", "BusinessOwnerId": "005000000000001AAA"},
+    {"QualifiedApiName": "Amount__c", "EntityDefinition": {"QualifiedApiName": "Invoice__c"}, "Description": "Total with tax", "IsFieldHistoryTracked": true}
+   ],
+   "CustomField": [
+    {"Id": "00N000000000001AAA", "DeveloperName": "Rating", "TableEnumOrId": "Account"},
+    {"Id": "00N000000000002AAA", "DeveloperName": "Region", "TableEnumOrId": "Account"},
+    {"Id": "00N000000000003AAA", "DeveloperName": "Amount", "TableEnumOrId": "01I000000000004"}
+   ],
+   "GlobalValueSet": [
+    {"Id": "0Nt000000000001AAA", "MasterLabel": "Regions", "FullName": "Regions"}
+   ],
+   "ValidationRule": [
+    {"Id": "03d000000000001AAA", "Active": true, "ValidationName": "Name_Needed", "EntityDefinition": {"QualifiedApiName": "Account"}, "ErrorMessage": "Add a rating"},
+    {"Id": "03d000000000002AAA", "Active": false, "ValidationName": "Amount_Positive", "EntityDefinition": {"QualifiedApiName": "Invoice__c"}, "ErrorMessage": "Too low"}
+   ],
+   "WorkflowRule": [
+    {"Id": "01Q000000000001AAA", "Name": "Old Alert", "TableEnumOrId": "01I000000000004"}
+   ],
+   "FlowDefinition": [
+    {"Id": "300000000000001AAA", "DeveloperName": "Account_After", "MasterLabel": "Account After", "ActiveVersionId": "301000000000001AAA", "LatestVersionId": "301000000000002AAA"},
+    {"Id": "300000000000002AAA", "DeveloperName": "Old_Process", "MasterLabel": "Old Process", "ActiveVersionId": "301000000000003AAA", "LatestVersionId": "301000000000003AAA"}
+   ],
+   "Flow": [
+    {"Id": "301000000000001AAA", "DefinitionId": "300000000000001AAA", "MasterLabel": "Account After", "VersionNumber": 1, "ProcessType": "AutoLaunchedFlow", "Status": "Active", "ApiVersion": 60},
+    {"Id": "301000000000002AAA", "DefinitionId": "300000000000001AAA", "MasterLabel": "Account After", "VersionNumber": 2, "ProcessType": "AutoLaunchedFlow", "Status": "Draft", "ApiVersion": 68},
+    {"Id": "301000000000003AAA", "DefinitionId": "300000000000002AAA", "MasterLabel": "Old Process", "VersionNumber": 1, "ProcessType": "Workflow", "Status": "Active", "ApiVersion": 45}
+   ],
+   "ApexTrigger": [
+    {"Id": "01q000000000001AAA", "Name": "AccountTrigger", "TableEnumOrId": "Account", "Status": "Active", "ApiVersion": 38, "Body": "trigger AccountTrigger on Account (before insert) { for (Account a : Trigger.new) a.Industry = null; }", "UsageBeforeInsert": true, "UsageAfterUpdate": true},
+    {"Id": "01q000000000002AAA", "Name": "AccountTwo", "TableEnumOrId": "Account", "Status": "Active", "ApiVersion": 60, "Body": "trigger", "UsageAfterInsert": true},
+    {"Id": "01q000000000003AAA", "Name": "InvoiceTrigger", "TableEnumOrId": "01I000000000004", "Status": "Inactive", "ApiVersion": 60, "Body": "x", "UsageAfterInsert": true},
+    {"Id": "01q000000000004AAA", "Name": "Locked", "NamespacePrefix": "pkg", "TableEnumOrId": "Contact", "Status": "Active", "ApiVersion": 60, "Body": "(hidden)", "UsageAfterInsert": true}
+   ],
+   "ApexClass": [
+    {"Id": "01p000000000001AAA", "Name": "Billing", "ApiVersion": 68, "Body": "Invoice__c.Amount__c.getDescribe();"}
+   ],
+   "ApexPage": [],
+   "ApexComponent": [],
+   "LightningComponentBundle": [],
+   "AuraDefinitionBundle": [],
+   "ApexOrgWideCoverage": [
+    {"PercentCovered": 81}
+   ],
+   "ApexCodeCoverageAggregate": [
+    {"ApexClassOrTrigger": {"Name": "Billing"}, "NumLinesCovered": 1, "NumLinesUncovered": 9},
+    {"ApexClassOrTrigger": {"Name": "AccountTrigger"}, "NumLinesCovered": 9, "NumLinesUncovered": 1}
+   ],
+   "Layout": [
+    {"Id": "00h000000000001AAA", "Name": "Invoice Layout", "TableEnumOrId": "01I000000000004"}
+   ],
+   "RecordType": [
+    {"Id": "012000000000001AAA", "Name": "Customer", "SobjectType": "Account"}
+   ],
+   "WebLink": [],
+   "FlexiPage": [
+    {"Id": "0M0000000000001AAA", "MasterLabel": "Invoice Page", "DeveloperName": "Invoice_Page", "Type": "RecordPage", "EntityDefinitionId": "01I000000000004", "LastModifiedDate": "2026-01-01T00:00:00.000+0000"}
+   ],
+   "MetadataComponentDependency": [
+    {"MetadataComponentName": "Rating Card", "MetadataComponentType": "LightningComponentBundle", "RefMetadataComponentId": "00N000000000001AAA"}
+   ]
+  }
+ },
+ "metadata": {
+  "00N000000000001AAA": {"valueSet": {"valueSetDefinition": {"value": [{"valueName": "Hot", "label": "Hot", "isActive": null}, {"valueName": "Cold", "label": "Cold", "isActive": false}]}}},
+  "00N000000000002AAA": {"valueSet": {"valueSetName": "Regions"}},
+  "00N000000000003AAA": {},
+  "0Nt000000000001AAA": {"customValue": [{"valueName": "Dhaka", "label": "ঢাকা"}, {"valueName": "Old", "label": "Old", "isActive": false}]},
+  "03d000000000001AAA": {"active": true, "errorConditionFormula": "ISBLANK(TEXT(Rating__c)) && Name <> \"Industry\"", "errorDisplayField": "Rating__c"},
+  "03d000000000002AAA": {"active": false, "errorConditionFormula": "Amount__c <= 0"},
+  "01Q000000000001AAA": {"active": true, "triggerType": "onAllChanges", "criteriaItems": [{"field": "Invoice__c.Amount__c"}]},
+  "301000000000001AAA": {"start": {"object": "Account"}, "decisions": [{"conditions": [{"leftValueReference": "$Record.Industry"}]}]},
+  "301000000000003AAA": {"processMetadataValues": [{"name": "ObjectType", "value": {"stringValue": "Contact"}}]},
+  "00h000000000001AAA": {"layoutSections": [{"label": "Info", "layoutColumns": [{"layoutItems": [{"field": "Amount__c", "behavior": "Required"}, {"emptySpace": true}]}]}], "relatedLists": [{}]},
+  "012000000000001AAA": {"picklistValues": [{"picklist": "Rating__c"}]}
+ },
+ "files": ["068000000000001AAA", "068000000000002AAA", "068000000000003AAA", "00P000000000001AAA", "00P000000000002AAA"],
+ "reports": {
+  "00O000000000001AAA": {"allData": true, "hasDetailRows": true, "reportMetadata": {"reportFormat": "SUMMARY", "groupingsDown": [{"name": "STAGE"}], "groupingsAcross": [], "detailColumns": ["NAME", "AMOUNT"], "aggregates": ["RowCount"]}, "reportExtendedMetadata": {"detailColumnInfo": {"NAME": {"label": "Name", "dataType": "string"}, "AMOUNT": {"label": "Amount", "dataType": "currency"}}, "groupingColumnInfo": {"STAGE": {"label": "Stage"}}, "aggregateColumnInfo": {"RowCount": {"label": "Record Count", "dataType": "int"}}}, "groupingsDown": {"groupings": [{"key": "0", "label": "Won", "groupings": []}, {"key": "1", "label": "Lost", "groupings": []}]}, "groupingsAcross": {"groupings": []}, "factMap": {"0!T": {"rows": [{"dataCells": [{"label": "Deal, A", "value": "Deal, A"}, {"label": "$10", "value": {"amount": 10, "currency": "USD"}}]}]}, "1!T": {"rows": [{"dataCells": [{"label": "Deal B", "value": "Deal B"}, {"label": "$5", "value": {"amount": 5}}]}]}, "T!T": {"rows": []}}},
+  "00O000000000002AAA": {"allData": false, "hasDetailRows": true, "reportMetadata": {"reportFormat": "TABULAR", "groupingsDown": [], "groupingsAcross": [], "detailColumns": ["NAME"]}, "reportExtendedMetadata": {"detailColumnInfo": {"NAME": {"label": "Name", "dataType": "string"}, "AMOUNT": {"label": "Amount", "dataType": "currency"}}, "groupingColumnInfo": {"STAGE": {"label": "Stage"}}, "aggregateColumnInfo": {"RowCount": {"label": "Record Count", "dataType": "int"}}}, "groupingsDown": {"groupings": [{"key": "0", "label": "Won", "groupings": []}, {"key": "1", "label": "Lost", "groupings": []}]}, "groupingsAcross": {"groupings": []}, "factMap": {"T!T": {"rows": [{"dataCells": [{"label": "One", "value": "One"}]}]}}},
+  "00O000000000003AAA": {"reportMetadata": {"reportFormat": "MULTI_BLOCK"}}
+ },
+ "limits": {"DataStorageMB": {"Max": 100, "Remaining": 5}, "FileStorageMB": {"Max": 100, "Remaining": 90}, "DailyApiRequests": {"Max": 15000, "Remaining": 14000}},
+ "compile": {
+  "status": "PARTIAL_FAILURE",
+  "results": [{"name": "Good", "success": true, "problems": [], "warnings": [{"line": 1, "message": "old"}]}, {"name": "Broken", "namespace": null, "success": false, "problems": [{"line": 7, "column": 2, "message": "Unknown variable"}]}]
+ },
+ "types": [{"name": "CustomObject", "inFolder": false, "children": ["CustomField", "ValidationRule"]}, {"name": "ApexClass", "inFolder": false, "children": []}, {"name": "Report", "inFolder": true, "children": []}, {"name": "Flow", "inFolder": false, "children": []}],
+ "items": {
+  "ApexClass": [{"fullName": "Billing", "state": "unmanaged", "namespace": ""}, {"fullName": "pkg__Hidden", "state": "installed", "namespace": "pkg"}],
+  "ReportFolder": [{"fullName": "Sales", "state": ""}, {"fullName": "A&B", "state": ""}, {"fullName": "C", "state": ""}, {"fullName": "D", "state": ""}],
+  "Report/Sales": [{"fullName": "Sales/Pipeline"}],
+  "Report/D": [{"fullName": "D/Last"}],
+  "CustomObject": [{"fullName": "Account"}, {"fullName": "Invoice__c"}],
+  "CustomField": [{"fullName": "Account.Rating__c"}],
+  "Flow": [{"fullName": "Account_After"}]
+ }
+}

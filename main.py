@@ -1,60 +1,24 @@
 """
-Salesforce Picklist & Metadata Exporter
-Main entry point for the application
+SF Meta Exporter: starts the app.
 
-Prerequisites (Installation):
     pip install -r requirements.txt
+    python main.py
 """
-import sys
-import io
+
 import os
+import sys
 
+# An exe without a console has no place to print to. Without this, the first print would stop it.
+for name in ("stdout", "stderr"):
+    if getattr(sys, name) is None:
+        setattr(sys, name, open(os.devnull, "w", encoding="utf-8"))
 
-def _fix_console_encoding():
-    """
-    Fix stdout/stderr encoding before anything else runs.
+try:  # Pillow looks for this only while it runs, so PyInstaller would leave it out (Mac and Linux)
+    import PIL._tkinter_finder  # noqa: E402, F401
+except ImportError:
+    pass
 
-    Two problems this solves:
-    1. Windows console uses cp1252 by default — emoji like ✅ ❌ 🔧 crash print().
-    2. PyInstaller --windowed exe has sys.stdout = None — any print() crashes.
-
-    Must be called before importing gui or any module that might print.
-    """
-    for attr in ('stdout', 'stderr'):
-        stream = getattr(sys, attr, None)
-
-        if stream is None:
-            # PyInstaller --windowed: no console attached.
-            # Redirect to devnull so print() calls are silently swallowed.
-            try:
-                setattr(sys, attr, open(os.devnull, 'w', encoding='utf-8'))
-            except Exception:
-                pass
-
-        elif hasattr(stream, 'reconfigure'):
-            # Python 3.7+ best approach: reconfigure encoding in-place.
-            try:
-                stream.reconfigure(encoding='utf-8', errors='replace')
-            except Exception:
-                pass
-
-        elif hasattr(stream, 'buffer'):
-            # Fallback: wrap the raw binary buffer with UTF-8.
-            try:
-                setattr(sys, attr, io.TextIOWrapper(
-                    stream.buffer,
-                    encoding='utf-8',
-                    errors='replace',
-                    line_buffering=True,
-                ))
-            except Exception:
-                pass
-
-
-# Run encoding fix FIRST — before any other import that might print
-_fix_console_encoding()
-
-from gui import main  # noqa: E402 (import after encoding setup is intentional)
+from sfmeta.ui.app import main  # noqa: E402
 
 if __name__ == "__main__":
     main()
